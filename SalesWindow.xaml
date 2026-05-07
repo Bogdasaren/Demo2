@@ -1,0 +1,81 @@
+<Window x:Class="Practice3.SalesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="История продаж"
+        Width="860"
+        Height="540"
+        MinWidth="860"
+        MinHeight="540"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style x:Key="HeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F4E8D3" />
+            <Setter Property="Foreground" Value="#2D2A26" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="TextBlock.TextAlignment" Value="Center" />
+            <Setter Property="Height" Value="38" />
+        </Style>
+        <Style x:Key="CellStyle" TargetType="DataGridCell">
+            <Setter Property="BorderBrush" Value="#E9E1D5" />
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Padding="18" Background="#F4E8D3" BorderBrush="#D7C8B0" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Width="64" Height="64" Background="White" BorderBrush="#D7C8B0" BorderThickness="1">
+                    <Image x:Name="LogoImage" Margin="10" Stretch="Uniform" />
+                </Border>
+
+                <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                    <TextBlock FontSize="24" FontWeight="Bold" Foreground="#2D2A26" Text="История продаж" />
+                    <TextBlock x:Name="PartnerTextBlock" Margin="0,6,0,0" FontSize="15" Foreground="#5A5247" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Margin="0,18,0,18" Padding="12" Background="#FFFDF9" BorderBrush="#E3D4BD" BorderThickness="1">
+            <DataGrid x:Name="SalesDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      RowHeaderWidth="0"
+                      BorderThickness="0"
+                      Background="White"
+                      AlternatingRowBackground="#F4E8D3"
+                      CellStyle="{StaticResource CellStyle}"
+                      ColumnHeaderStyle="{StaticResource HeaderStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Наименование продукции" Binding="{Binding ProductName}" Width="*" />
+                    <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="180" />
+                    <DataGridTextColumn Header="Дата продажи" Binding="{Binding SaleDateText}" Width="220" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Width="150" Height="36" Background="#F4E8D3" BorderBrush="#D7C8B0" Foreground="#2D2A26" FontWeight="SemiBold" Click="BackButton_Click" Content="Назад" />
+        </StackPanel>
+    </Grid>
+</Window>
